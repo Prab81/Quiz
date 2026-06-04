@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Chai-Break Quiz</title>
+<meta name="description" content="A fun, inclusive team quiz — cricket, cinema, email-speak & the everyday chaos of office life.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,600&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+  :root{
+    --ink:#2b1505;
+    --paper:#fdf6e9;
+    --saffron:#ff7a1a;
+    --deep:#c2410c;
+    --green:#15803d;
+    --gold:#d4a017;
+    --rose:#be123c;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:'Outfit',sans-serif;
+    background:
+      radial-gradient(circle at 12% 18%, rgba(255,122,26,.18), transparent 40%),
+      radial-gradient(circle at 88% 82%, rgba(21,128,61,.16), transparent 42%),
+      var(--paper);
+    color:var(--ink);
+    min-height:100vh;
+    display:flex;align-items:center;justify-content:center;
+    padding:24px;
+    background-attachment:fixed;
+  }
+  .stage{
+    width:100%;max-width:640px;
+    background:#fffdf7;
+    border:2px solid var(--ink);
+    border-radius:26px;
+    box-shadow:14px 14px 0 rgba(43,21,5,.9);
+    overflow:hidden;
+    position:relative;
+  }
+  .top{
+    background:linear-gradient(120deg,var(--saffron),var(--deep));
+    color:#fff7ec;
+    padding:30px 30px 26px;
+    position:relative;
+    border-bottom:2px solid var(--ink);
+  }
+  .top::after{
+    content:"";position:absolute;left:0;right:0;bottom:-2px;height:8px;
+    background:repeating-linear-gradient(90deg,var(--gold) 0 22px, transparent 22px 44px);
+  }
+  .kicker{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;font-weight:600;opacity:.9;}
+  h1{font-family:'Fraunces',serif;font-weight:900;font-size:2.3rem;line-height:1.04;margin-top:6px;}
+  .sub{font-style:italic;font-family:'Fraunces',serif;font-size:1rem;opacity:.92;margin-top:4px;}
+
+  .body{padding:30px;}
+
+  .progress{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;font-size:.85rem;font-weight:500;}
+  .pill{background:var(--ink);color:var(--paper);padding:4px 12px;border-radius:999px;font-size:.78rem;font-weight:600;}
+  .cat{color:var(--deep);font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.72rem;}
+
+  .q{font-family:'Fraunces',serif;font-size:1.45rem;font-weight:700;line-height:1.22;margin-bottom:22px;}
+
+  .opts{display:flex;flex-direction:column;gap:12px;}
+  .opt{
+    text-align:left;font-family:'Outfit';font-size:1.02rem;font-weight:500;
+    background:#fff;border:2px solid var(--ink);border-radius:14px;
+    padding:14px 18px;cursor:pointer;color:var(--ink);
+    transition:transform .12s, box-shadow .12s, background .12s;
+    box-shadow:4px 4px 0 rgba(43,21,5,.85);
+    display:flex;align-items:center;gap:12px;
+  }
+  .opt:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:6px 6px 0 rgba(43,21,5,.85);}
+  .opt:disabled{cursor:default;}
+  .opt .let{font-family:'Fraunces',serif;font-weight:900;color:var(--deep);min-width:18px;}
+  .opt.correct{background:#dcfce7;border-color:var(--green);box-shadow:4px 4px 0 var(--green);}
+  .opt.correct .let{color:var(--green);}
+  .opt.wrong{background:#ffe4e6;border-color:var(--rose);box-shadow:4px 4px 0 var(--rose);}
+  .opt.wrong .let{color:var(--rose);}
+
+  .fact{
+    margin-top:18px;background:#fff4dd;border-left:5px solid var(--gold);
+    border-radius:8px;padding:13px 16px;font-size:.92rem;line-height:1.45;
+    display:none;
+  }
+  .fact b{color:var(--deep);}
+
+  .next{
+    margin-top:22px;width:100%;
+    background:var(--green);color:#fff;border:2px solid var(--ink);
+    border-radius:14px;padding:14px;font-family:'Outfit';font-size:1.05rem;font-weight:700;
+    cursor:pointer;box-shadow:5px 5px 0 rgba(43,21,5,.85);
+    transition:transform .12s, box-shadow .12s; display:none;
+  }
+  .next:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 rgba(43,21,5,.85);}
+
+  .center{text-align:center;}
+  .center p{margin:14px 0 0;font-size:1.02rem;line-height:1.5;}
+  .btn-main{
+    margin-top:26px;background:var(--saffron);color:#fff;border:2px solid var(--ink);
+    border-radius:14px;padding:15px 34px;font-family:'Fraunces',serif;font-size:1.15rem;font-weight:700;
+    cursor:pointer;box-shadow:6px 6px 0 rgba(43,21,5,.85);transition:transform .12s,box-shadow .12s;
+  }
+  .btn-main:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 rgba(43,21,5,.85);}
+  .score-big{font-family:'Fraunces',serif;font-size:3.6rem;font-weight:900;color:var(--deep);line-height:1;margin-top:10px;}
+  .rank{font-family:'Fraunces',serif;font-style:italic;font-size:1.5rem;margin-top:8px;}
+  .emoji{font-size:2.6rem;}
+  .hidden{display:none;}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="top">
+    <div class="kicker">Team Edition · Grab your chai</div>
+    <h1>The Chai-Break Quiz</h1>
+    <div class="sub">Cricket, cinema, email-speak &amp; office chaos</div>
+  </div>
+
+  <div class="body">
+    <!-- START -->
+    <div id="start" class="center">
+      <div class="emoji">☕ 🏏 🎬 😂</div>
+      <p>12 questions on the things we all quietly relate to — no regional or language knowledge needed, just good office vibes.</p>
+      <p style="font-size:.9rem;opacity:.75;">No googling. Last place organises the next team lunch. 😏</p>
+      <button class="btn-main" onclick="start()">Let's go →</button>
+    </div>
+
+    <!-- QUIZ -->
+    <div id="quiz" class="hidden">
+      <div class="progress">
+        <span class="cat" id="cat"></span>
+        <span class="pill" id="count"></span>
+      </div>
+      <div class="q" id="question"></div>
+      <div class="opts" id="opts"></div>
+      <div class="fact" id="fact"></div>
+      <button class="next" id="next" onclick="next()">Next →</button>
+    </div>
+
+    <!-- END -->
+    <div id="end" class="hidden center">
+      <div class="emoji" id="endEmoji"></div>
+      <div class="score-big" id="finalScore"></div>
+      <div class="rank" id="rank"></div>
+      <p id="rankText"></p>
+      <button class="btn-main" onclick="restart()">Play again 🔁</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [
+  {
+    cat:"Email English",
+    q:"A classic email sign-off: \u201cPlease do the needful.\u201d What is it asking you to do?",
+    opts:["Reply by tomorrow","Take the necessary action","Forward it to your manager","Call the client"],
+    a:1,
+    fact:"<b>\u201cDo the needful\u201d</b> = take whatever action is required. A timeless classic of corporate email-speak."
+  },
+  {
+    cat:"Office Life",
+    q:"\u201cThis will just take 5 minutes\u201d in a meeting actually means:",
+    opts:["5 minutes","15 minutes","Another 45 minutes","The meeting gets rescheduled"],
+    a:2,
+    fact:"<b>Another 45 minutes</b>, minimum. The agenda said 5; the calendar had other plans."
+  },
+  {
+    cat:"Cricket",
+    q:"Who captained the side to victory in the 2011 ODI World Cup, played on home soil?",
+    opts:["Virat Kohli","Sourav Ganguly","MS Dhoni","Rahul Dravid"],
+    a:2,
+    fact:"<b>MS Dhoni</b> sealed it with a towering six at Wankhede \u2014 a moment etched into an entire generation's memory."
+  },
+  {
+    cat:"Office Life",
+    q:"It's 4 PM. What's the most universally accepted reason to step away from your desk?",
+    opts:["Urgent client call","Tea / coffee break","Quick sync","Sudden WFH"],
+    a:1,
+    fact:"The sacred <b>4 o'clock chai/coffee break</b> \u2014 the one ritual no deadline can override."
+  },
+  {
+    cat:"Email English",
+    q:"Your manager wants to \u201cprepone\u201d the meeting. What's happening?",
+    opts:["Cancelling it","Moving it to an earlier time","Adding more people","Making it optional"],
+    a:1,
+    fact:"<b>Prepone</b> \u2014 the opposite of postpone. A homegrown coinage so useful it's now in the Oxford dictionary."
+  },
+  {
+    cat:"Cinema",
+    q:"Which film's song \u201cNaatu Naatu\u201d won the Oscar for Best Original Song in 2023?",
+    opts:["Baahubali","RRR","Pathaan","KGF"],
+    a:1,
+    fact:"<b>RRR</b> by S. S. Rajamouli \u2014 a film that became a global phenomenon and made history at the Oscars."
+  },
+  {
+    cat:"Family Group",
+    q:"It's 6 AM. Which message has already arrived in the family WhatsApp group?",
+    opts:["A meeting invite","A \u201cGood Morning\u201d image with flowers","Quarterly results","A Slack reminder"],
+    a:1,
+    fact:"A glittering <b>\u201cGood Morning\u201d</b> image, forwarded as received, with no fewer than three flower emojis. 🌸"
+  },
+  {
+    cat:"Email English",
+    q:"A colleague writes: \u201cWill revert back to you shortly.\u201d What will they do?",
+    opts:["Undo their last change","Get back to you / reply","Escalate the issue","Leave early"],
+    a:1,
+    fact:"Here, <b>\u201crevert\u201d means reply</b>. And \u201crevert back\u201d? Gloriously redundant \u2014 and absolutely everywhere."
+  },
+  {
+    cat:"Video Calls",
+    q:"Someone has been passionately presenting for two whole minutes on a video call. What's the inevitable chorus that follows?",
+    opts:["\u201cGreat points!\u201d","\u201cYou're on mute\u201d","\u201cCan you share your screen?\u201d","\u201cLet's circle back\u201d"],
+    a:1,
+    fact:"<b>\u201cYou're on mute.\u201d</b> Two minutes of brilliant insight, zero audio \u2014 a modern workplace tragedy. 🎤"
+  },
+  {
+    cat:"Corporate Life",
+    q:"A LinkedIn post opens with \u201cI am humbled and honoured to announce\u2026\u201d What usually follows?",
+    opts:["A complaint about traffic","A new job or promotion","A lunch photo","A poll about work-from-home"],
+    a:1,
+    fact:"<b>A new job or promotion</b> \u2014 humility level: maximum, hashtag count: also maximum. #Blessed #Grateful #Journey"
+  },
+  {
+    cat:"Office Life",
+    q:"Suddenly half the team is 'working from home' on the same random Tuesday afternoon. The likely cause?",
+    opts:["A public holiday","A big cricket match is on","Office Wi-Fi is down","A team lunch"],
+    a:1,
+    fact:"There's <b>a big match on</b>. Productivity mysteriously dips, second screens mysteriously appear. 🏏"
+  },
+  {
+    cat:"Family Functions",
+    q:"At any wedding or family gathering, which question is absolutely guaranteed from a relative?",
+    opts:["\u201cHow's the weather?\u201d","\u201cSo... when are you getting married?\u201d","\u201cWhat's your Wi-Fi password?\u201d","\u201cNice shoes, where from?\u201d"],
+    a:1,
+    fact:"<b>\u201cWhen are you getting married?\u201d</b> \u2014 closely followed by the sequel, \u201cWhen's the second one coming?\u201d No escape."
+  }
+];
+
+let idx=0, score=0, answered=false;
+
+function start(){
+  document.getElementById('start').classList.add('hidden');
+  document.getElementById('quiz').classList.remove('hidden');
+  render();
+}
+
+function render(){
+  answered=false;
+  const item=QUESTIONS[idx];
+  document.getElementById('cat').textContent=item.cat;
+  document.getElementById('count').textContent=`Q ${idx+1} / ${QUESTIONS.length}`;
+  document.getElementById('question').textContent=item.q;
+  const fact=document.getElementById('fact');
+  fact.style.display='none'; fact.innerHTML=item.fact;
+  document.getElementById('next').style.display='none';
+
+  const box=document.getElementById('opts');
+  box.innerHTML='';
+  const letters=['A','B','C','D'];
+  item.opts.forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.className='opt';
+    b.innerHTML=`<span class="let">${letters[i]}</span><span>${o}</span>`;
+    b.onclick=()=>choose(i,b);
+    box.appendChild(b);
+  });
+}
+
+function choose(i,btn){
+  if(answered) return;
+  answered=true;
+  const item=QUESTIONS[idx];
+  const buttons=document.querySelectorAll('.opt');
+  buttons.forEach((b,bi)=>{
+    b.disabled=true;
+    if(bi===item.a) b.classList.add('correct');
+  });
+  if(i===item.a){ score++; }
+  else { btn.classList.add('wrong'); }
+  document.getElementById('fact').style.display='block';
+  document.getElementById('next').style.display='block';
+  document.getElementById('next').textContent = idx===QUESTIONS.length-1 ? 'See result →' : 'Next →';
+}
+
+function next(){
+  idx++;
+  if(idx<QUESTIONS.length){ render(); }
+  else { finish(); }
+}
+
+function finish(){
+  document.getElementById('quiz').classList.add('hidden');
+  const end=document.getElementById('end');
+  end.classList.remove('hidden');
+  document.getElementById('finalScore').textContent=`${score} / ${QUESTIONS.length}`;
+  let emoji,rank,text;
+  if(score>=11){emoji='🏆';rank='Office Legend';text='Flawless. You are the person everyone CCs when they actually want an answer.';}
+  else if(score>=8){emoji='🎉';rank='Solid Performer';text='Strong knock. A couple more chai breaks of trivia and you\u2019re unbeatable.';}
+  else if(score>=5){emoji='😅';rank='Steady Middle Order';text='Decent innings, plenty of room to grow. Rematch over snacks?';}
+  else {emoji='☕';rank='Needs More Chai';text='No shame at all! Refill the cup, regroup, and come back stronger.';}
+  document.getElementById('endEmoji').textContent=emoji;
+  document.getElementById('rank').textContent=rank;
+  document.getElementById('rankText').textContent=text;
+}
+
+function restart(){
+  idx=0;score=0;answered=false;
+  document.getElementById('end').classList.add('hidden');
+  document.getElementById('quiz').classList.remove('hidden');
+  render();
+}
+</script>
+</body>
+</html>
