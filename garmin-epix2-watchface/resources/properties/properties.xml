@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<properties>
+    <property id="ColorTheme" type="number">0</property>
+    <property id="ShowSweepSeconds" type="boolean">true</property>
+    <property id="ShowDataRings" type="boolean">true</property>
+    <property id="TempUnitF" type="boolean">false</property>
+    <property id="Use24Hour" type="boolean">false</property>
+</properties>

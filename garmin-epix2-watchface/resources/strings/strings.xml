@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<strings>
+    <string id="AppName">Epic Prestige</string>
+
+    <string id="TitleColorTheme">Dial Theme</string>
+    <string id="ThemeOnyx">Onyx &amp; Gold</string>
+    <string id="ThemeRoseGold">Rose Gold</string>
+    <string id="ThemeSapphire">Sapphire Blue</string>
+    <string id="ThemeTitanium">Titanium Silver</string>
+    <string id="ThemeEmerald">Emerald Racing</string>
+    <string id="ThemeCarbon">Carbon Sport</string>
+
+    <string id="TitleShowSeconds">Sweep Seconds Hand</string>
+    <string id="TitleShowComplications">Show Data Rings</string>
+
+    <string id="TitleTempUnit">Temperature Unit</string>
+    <string id="TempC">Celsius</string>
+    <string id="TempF">Fahrenheit</string>
+
+    <string id="TitleHourFormat">Time Format</string>
+    <string id="Hour12">12-hour</string>
+    <string id="Hour24">24-hour</string>
+</strings>

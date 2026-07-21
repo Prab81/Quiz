@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<settings>
+    <setting propertyKey="@Properties.ColorTheme" title="@Strings.TitleColorTheme">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.ThemeOnyx</listEntry>
+            <listEntry value="1">@Strings.ThemeRoseGold</listEntry>
+            <listEntry value="2">@Strings.ThemeSapphire</listEntry>
+            <listEntry value="3">@Strings.ThemeTitanium</listEntry>
+            <listEntry value="4">@Strings.ThemeEmerald</listEntry>
+            <listEntry value="5">@Strings.ThemeCarbon</listEntry>
+        </settingConfig>
+    </setting>
+
+    <setting propertyKey="@Properties.ShowSweepSeconds" title="@Strings.TitleShowSeconds">
+        <settingConfig type="boolean" />
+    </setting>
+
+    <setting propertyKey="@Properties.ShowDataRings" title="@Strings.TitleShowComplications">
+        <settingConfig type="boolean" />
+    </setting>
+
+    <setting propertyKey="@Properties.TempUnitF" title="@Strings.TitleTempUnit">
+        <settingConfig type="list">
+            <listEntry value="false">@Strings.TempC</listEntry>
+            <listEntry value="true">@Strings.TempF</listEntry>
+        </settingConfig>
+    </setting>
+
+    <setting propertyKey="@Properties.Use24Hour" title="@Strings.TitleHourFormat">
+        <settingConfig type="list">
+            <listEntry value="false">@Strings.Hour12</listEntry>
+            <listEntry value="true">@Strings.Hour24</listEntry>
+        </settingConfig>
+    </setting>
+</settings>
